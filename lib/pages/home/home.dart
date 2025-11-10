@@ -1,38 +1,50 @@
+import 'package:eth_wallet/pages/broswer/broswer.dart';
+import 'package:eth_wallet/pages/market/market.dart';
+import 'package:eth_wallet/pages/wallet/wallet.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
-
+  final pages = [WalletPage(), MarketPage(), BroswerPage()];
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      bottomNavigationBar: BottomNavigationBar(
-          // backgroundColor: greyColor,
+    return CupertinoApp(
+      home: CupertinoTabScaffold(
+        tabBar: CupertinoTabBar(
           items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.home, color: Colors.black),
-              label: 'sdsd',
-              // activeIcon: Icon(Icons.home, color: primaryTheme),
-              // backgroundColor: primaryTheme,
+              icon: Icon(CupertinoIcons.folder_open),
+              label: '钱包',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.workspaces, color: Colors.black),
-              label: 'sd是多少',
-              // activeIcon: Icon(Icons.workspaces, color: primaryTheme),
-              // backgroundColor: primaryTheme,
+              icon: Icon(CupertinoIcons.home),
+              label: '市场',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.manage_accounts, color: Colors.black),
-              label: 'user',
-              // activeIcon: Icon(Icons.manage_accounts, color: primaryTheme),
-              // backgroundColor: primaryTheme,
+              icon: Icon(CupertinoIcons.search),
+              label: '浏览',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.profile_circled),
+              label: '我的',
             ),
           ],
-          // currentIndex: tabsController.currentIndex.toInt(),
-          // selectedItemColor: primaryTheme,
-          // onTap: (index) {
-          //   tabsController.setCurrent(index);
-          // },
         ),
+        tabBuilder: (context, index) {
+          switch (index) {
+            case 0:
+              return WalletPage();
+            case 1:
+              return MarketPage();
+            case 2:
+              return BroswerPage();
+            case 3:
+              return WalletPage();
+            default:
+              return WalletPage();
+          }
+        },
+      ),
     );
   }
 }
